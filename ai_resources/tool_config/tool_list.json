@@ -1,0 +1,42 @@
+[
+  {
+    "tool_name": "time_query_tool",
+    "description": "查询当前系统时间、日期、星期，处理所有时间相关问题",
+    "trigger_keywords": ["几点", "时间", "日期", "今天几号", "星期几"]
+  },
+  {
+    "tool_name": "rag_retrieval_tool",
+    "description": "从本地RAG知识库检索产品手册、技术规格等文档内容，处理需要专业文档支持的问题",
+    "trigger_keywords": ["产品手册", "技术规格", "文档", "说明书", "参数", "配置"]
+  },
+  {
+    "tool_name": "mota_mcp_textgen_tool",
+    "description": "基于Model Context Protocol的智能文本生成工具，支持多种任务类型（通用、摘要、创意、技术、营销）和智能参数调节",
+    "trigger_keywords": ["MCP生成", "MCP写文案", "MCP摘要", "文本生成", "内容创作", "智能写作"]
+  },
+  {
+    "tool_name": "mota_mcp_translate_tool",
+    "description": "基于魔塔社区炮火 Qwen3-MT 的多语言翻译工具，支持92种语言互译，高质量翻译输出",
+    "trigger_keywords": ["MCP翻译", "MCP中英文", "MCP互译", "翻译", "多语言翻译", "Qwen3-MT"]
+  },
+  {
+    "tool_name": "mota_mcp_imagegen_tool",
+    "description": "基于字节跳动豆包大模型的智能图像生成工具，支持文生图、多风格和灵活尺寸设置",
+    "trigger_keywords": ["MCP画图", "MCP生成图片", "MCP图片", "MCP作图", "豆包生图", "智能画图", "文生图"]
+  },
+  {
+    "tool_name": "mota_mcp_codegen_tool",
+    "description": "基于 E2B 和 Unreal MCP 的智能代码生成工具，支持 JavaScript、Python 沙箱执行和 Unreal 蓝图脚本、C++ 开发",
+    "trigger_keywords": ["MCP写代码", "MCP生成代码", "MCP代码", "E2B代码", "Unreal蓝图", "代码沙箱"]
+  },
+  {
+    "tool_name": "mota_mcp_voicegen_tool",
+    "description": "基于 Microsoft Edge TTS 的智能语音合成工具，支持多语言、多音色和语音参数调节",
+    "trigger_keywords": ["MCP合成语音", "MCP生成音频", "MCP语音", "Edge TTS", "语音合成", "文本转语音"]
+  },
+  {
+    "tool_name": "mota_mcp_ragdocs_tool",
+    "description": "基于魔塔 RagDocs MCP 的智能文档检索和问答工具，支持多种文档格式的语义检索和知识问答",
+    "trigger_keywords": ["MCP文档检索", "MCP智能问答", "RAG文档", "文档搜索", "知识问答", "智能检索"]
+  }
+]

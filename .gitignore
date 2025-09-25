@@ -1,0 +1,15 @@
+# 敏感文件
+.env
+# 自动生成目录
+chroma_db/
+logs/
+filtered_logs/
+workflow_graph/
+# 持久化文件
+conversation_memory.json
+# 依赖库
+__pycache__/
+venv/
+*.egg-info/
+dist/
+build/

@@ -1,0 +1,24 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	router(router)
+	multi_task_handler(multi_task_handler)
+	call_tool(call_tool)
+	direct_answer(direct_answer)
+	tool_answer(tool_answer)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> router;
+	call_tool --> tool_answer;
+	direct_answer --> __end__;
+	multi_task_handler --> tool_answer;
+	tool_answer --> __end__;
+	router -.-> multi_task_handler;
+	router -.-> call_tool;
+	router -.-> direct_answer;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

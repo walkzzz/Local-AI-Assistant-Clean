@@ -1,0 +1,27 @@
+{
+    "pythonPath": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\python.exe",
+    "venvPath": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs",
+    "venv": "arcgispro-py3",
+    "pythonPlatform": "Windows",
+    "extraPaths": [
+        "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\Lib\\site-packages",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\Python\\Python311\\site-packages"
+    ],
+    "executionEnvironments": [
+        {
+            "root": ".",
+            "pythonPath": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\python.exe",
+            "extraPaths": [
+                "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\Lib\\site-packages",
+                "C:\\Users\\Administrator\\AppData\\Roaming\\Python\\Python311\\site-packages"
+            ]
+        }
+    ],
+    "typeCheckingMode": "basic",
+    "reportMissingImports": "warning",
+    "reportMissingTypeStubs": false,
+    "reportMissingModuleSource": false,
+    "stubPath": "./typings",
+    "autoSearchPaths": true,
+    "useLibraryCodeForTypes": true
+}

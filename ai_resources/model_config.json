@@ -1,0 +1,10 @@
+{
+  "model_name": "llama3:8b",
+  "temperature": 0.2,
+  "chunk_size": 500,
+  "chunk_overlap": 50,
+  "rag_top_k": 3,
+  "answer_max_len": 300,
+  "max_memory_tokens": 6000,
+  "max_context_length": 12288
+}

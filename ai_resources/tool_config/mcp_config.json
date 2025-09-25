@@ -1,0 +1,331 @@
+{
+  "mota_mcp_textgen": {
+    "tool_name": "mota_mcp_textgen_tool",
+    "description": "基于Model Context Protocol的魔塔文本生成服务，支持多种文本生成场景",
+    "trigger_keywords": ["MCP生成", "MCP写文案", "MCP摘要", "文本生成", "内容创作"],
+    "mcp_config": {
+      "endpoint": "https://api.github-issues-mcp.com/v1/textgen",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "Local-AI-Assistant/1.0"
+      },
+      "token_env_key": "MOTA_TEXTGEN_TOKEN",
+      "timeout": 45,
+      "request_params": ["content", "max_length", "temperature", "task_type"],
+      "default_values": {
+        "max_length": 300,
+        "temperature": 0.7,
+        "task_type": "general"
+      },
+      "supported_tasks": ["general", "summary", "creative", "technical", "marketing"],
+      "validation": {
+        "content_min_length": 5,
+        "content_max_length": 2000,
+        "max_length_range": [50, 2000]
+      }
+    }
+  },
+  "mota_mcp_translate": {
+    "tool_name": "mota_mcp_translate_tool",
+    "description": "基于魔塔社区炮火 Qwen3-MT 的多语言翻译 MCP 服务，支持92种语言互译",
+    "trigger_keywords": ["MCP翻译", "MCP中英文", "MCP互译", "翻译", "多语言翻译", "Qwen3-MT"],
+    "mcp_config": {
+      "endpoint": "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer ${DASHSCOPE_API_KEY}",
+        "User-Agent": "Local-AI-Assistant/1.0"
+      },
+      "token_env_key": "DASHSCOPE_API_KEY",
+      "timeout": 45,
+      "request_params": ["source_text", "source_lang", "target_lang"],
+      "default_values": {
+        "source_lang": "auto",
+        "target_lang": "zh",
+        "model": "qwen-mt"
+      },
+      "supported_languages": [
+        "zh", "en", "ja", "ko", "fr", "de", "es", "it", "pt", "ru",
+        "ar", "hi", "th", "vi", "id", "ms", "tr", "pl", "nl", "sv"
+      ],
+      "validation": {
+        "text_min_length": 1,
+        "text_max_length": 5000,
+        "supported_formats": ["plain_text", "markdown"]
+      },
+      "qwen_config": {
+        "model_name": "qwen-mt",
+        "max_tokens": 2000,
+        "temperature": 0.1,
+        "top_p": 0.9
+      }
+    }
+  },
+  "mota_mcp_imagegen": {
+    "tool_name": "mota_mcp_imagegen_tool",
+    "description": "基于字节跳动豆包大模型的智能图像生成 MCP 服务，支持文生图、风格化和多尺寸输出",
+    "trigger_keywords": ["MCP画图", "MCP生成图片", "MCP图片", "豆包生图", "智能画图", "文生图"],
+    "mcp_config": {
+      "endpoint": "uvx://doubao-mcp-server",
+      "method": "MCP",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "Local-AI-Assistant/1.0"
+      },
+      "token_env_key": "DOUBAO_API_KEY",
+      "timeout": 120,
+      "request_params": ["prompt", "model", "width", "height", "steps", "scale"],
+      "default_values": {
+        "model": "doubao-seed-1.6",
+        "width": 1024,
+        "height": 1024,
+        "steps": 20,
+        "scale": 7.5,
+        "style": "realistic"
+      },
+      "supported_models": [
+        "doubao-seed-1.6",
+        "doubao-xl-beta",
+        "doubao-pro"
+      ],
+      "supported_sizes": [
+        {"width": 512, "height": 512, "name": "square_small"},
+        {"width": 768, "height": 768, "name": "square_medium"},
+        {"width": 1024, "height": 1024, "name": "square_large"},
+        {"width": 1024, "height": 768, "name": "landscape"},
+        {"width": 768, "height": 1024, "name": "portrait"},
+        {"width": 1280, "height": 720, "name": "wide_landscape"},
+        {"width": 720, "height": 1280, "name": "tall_portrait"}
+      ],
+      "validation": {
+        "prompt_min_length": 5,
+        "prompt_max_length": 1000,
+        "width_range": [256, 2048],
+        "height_range": [256, 2048],
+        "steps_range": [10, 50],
+        "scale_range": [1.0, 20.0]
+      },
+      "doubao_config": {
+        "mcp_command": "uvx",
+        "mcp_args": ["doubao-mcp-server"],
+        "api_version": "v1",
+        "service_type": "image_generation"
+      }
+    }
+  },
+  "mota_mcp_codegen": {
+    "tool_name": "mota_mcp_codegen_tool",
+    "description": "基于 E2B 和 Unreal MCP 的智能代码生成服务，支持 JavaScript、Python、蓝图脚本和 C++ 开发",
+    "trigger_keywords": ["MCP写代码", "MCP生成代码", "MCP代码", "E2B代码", "Unreal蓝图", "代码沙箱"],
+    "mcp_config": {
+      "endpoints": {
+        "e2b_python": "uvx://mcp-server-e2b@latest",
+        "e2b_javascript": "uvx://mcp-server-e2b@latest",
+        "unreal_engine": "uvx://unreal-mcp@latest"
+      },
+      "method": "MCP",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "Local-AI-Assistant/1.0"
+      },
+      "token_env_key": "MOTACODEGEN_TOKEN",
+      "timeout": 90,
+      "request_params": ["code_prompt", "language", "runtime", "framework", "execution_mode"],
+      "default_values": {
+        "language": "Python",
+        "runtime": "e2b",
+        "framework": "standard",
+        "execution_mode": "sandbox",
+        "timeout_seconds": 30
+      },
+      "supported_languages": {
+        "Python": {
+          "runtime": "e2b_python",
+          "extensions": [".py"],
+          "frameworks": ["standard", "pandas", "numpy", "matplotlib", "requests", "fastapi", "django"],
+          "execution_capabilities": ["data_analysis", "web_scraping", "api_development", "machine_learning"],
+          "sandbox_features": ["file_system", "network_access", "package_installation"]
+        },
+        "JavaScript": {
+          "runtime": "e2b_javascript",
+          "extensions": [".js", ".mjs", ".ts"],
+          "frameworks": ["nodejs", "express", "react", "vue", "next", "nuxt"],
+          "execution_capabilities": ["web_development", "api_integration", "data_processing", "automation"],
+          "sandbox_features": ["npm_packages", "file_system", "network_access"]
+        },
+        "BlueprintScript": {
+          "runtime": "unreal_engine",
+          "extensions": [".uasset", ".bp"],
+          "frameworks": ["ue5", "ue4", "gameplay", "ui", "animation"],
+          "execution_capabilities": ["visual_scripting", "gameplay_logic", "ui_development", "animation_control"],
+          "sandbox_features": ["blueprint_compilation", "asset_manipulation", "engine_integration"]
+        },
+        "C++": {
+          "runtime": "unreal_engine",
+          "extensions": [".cpp", ".h", ".hpp"],
+          "frameworks": ["unreal", "ue5", "ue4", "gameplay", "rendering"],
+          "execution_capabilities": ["performance_optimization", "engine_extension", "gameplay_programming", "rendering_pipeline"],
+          "sandbox_features": ["code_compilation", "module_integration", "blueprint_binding"]
+        }
+      },
+      "validation": {
+        "prompt_min_length": 5,
+        "prompt_max_length": 2000,
+        "code_max_lines": 500,
+        "execution_timeout": 30
+      },
+      "e2b_config": {
+        "mcp_command": "uvx",
+        "mcp_args": ["mcp-server-e2b@latest"],
+        "api_version": "v1",
+        "service_type": "code_execution",
+        "sandbox_type": "secure_container",
+        "supported_runtimes": ["python3.11", "node18", "node20"],
+        "capabilities": ["code_execution", "file_operations", "package_management", "network_access"]
+      },
+      "unreal_config": {
+        "mcp_command": "local",
+        "mcp_args": ["unreal-mcp-plugin"],
+        "connection_type": "local_plugin",
+        "api_version": "v1",
+        "service_type": "engine_integration",
+        "plugin_source": "kvick-gaming/unreal-mcp",
+        "supported_versions": ["UE5.4", "UE5.3", "UE5.2", "UE4.27"],
+        "token_generation": "local_runtime",
+        "token_location": "output_log",
+        "token_format": "UE-MCP-Server-Token: [a-zA-Z0-9]+",
+        "connection_notes": [
+          "插件启动后会在 Unreal Engine Output Log 中生成一次性 Token",
+          "Token 格式通常为: UE-MCP-Server-Token: a9b3c2...",
+          "将完整 Token 字符串填入环境变量 UNREAL_MCP_TOKEN",
+          "无需向 Epic Games 申请任何密钥",
+          "支持本地开发和开源项目使用"
+        ],
+        "capabilities": ["blueprint_generation", "cpp_scaffolding", "asset_management", "engine_control", "local_plugin_integration"]
+      }
+    }
+  },
+  "mota_mcp_voicegen": {
+    "tool_name": "mota_mcp_voicegen_tool",
+    "description": "基于 Microsoft Edge TTS 的智能语音合成 MCP 服务，支持多语言、多音色和语音参数精细调节",
+    "trigger_keywords": ["MCP合成语音", "MCP生成音频", "MCP语音", "Edge TTS", "语音合成", "文本转语音"],
+    "mcp_config": {
+      "endpoint": "uvx://edge_tts_mcp_server",
+      "method": "MCP",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "Local-AI-Assistant/1.0"
+      },
+      "token_env_key": "EDGE_TTS_API_KEY",
+      "timeout": 90,
+      "request_params": ["text", "voice", "rate", "pitch", "volume", "format"],
+      "default_values": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "format": "mp3"
+      },
+      "supported_voices": {
+        "zh-CN": [
+          {"name": "zh-CN-XiaoxiaoNeural", "gender": "Female", "description": "温柔女声（小小）", "locale": "zh-CN"},
+          {"name": "zh-CN-YunxiNeural", "gender": "Male", "description": "沉稳男声（云希）", "locale": "zh-CN"},
+          {"name": "zh-CN-YunyangNeural", "gender": "Male", "description": "青年男声（云扬）", "locale": "zh-CN"},
+          {"name": "zh-CN-XiaochenNeural", "gender": "Female", "description": "甜美女声（晓辰）", "locale": "zh-CN"},
+          {"name": "zh-CN-XiaohanNeural", "gender": "Female", "description": "亲和女声（晓涵）", "locale": "zh-CN"},
+          {"name": "zh-CN-XiaoxuanNeural", "gender": "Female", "description": "活泼女声（晓萱）", "locale": "zh-CN"},
+          {"name": "zh-CN-YunjianNeural", "gender": "Male", "description": "磁性男声（云健）", "locale": "zh-CN"}
+        ],
+        "en-US": [
+          {"name": "en-US-JennyNeural", "gender": "Female", "description": "Jenny (Female)", "locale": "en-US"},
+          {"name": "en-US-GuyNeural", "gender": "Male", "description": "Guy (Male)", "locale": "en-US"},
+          {"name": "en-US-AriaNeural", "gender": "Female", "description": "Aria (Female)", "locale": "en-US"},
+          {"name": "en-US-DavisNeural", "gender": "Male", "description": "Davis (Male)", "locale": "en-US"},
+          {"name": "en-US-AmberNeural", "gender": "Female", "description": "Amber (Female)", "locale": "en-US"},
+          {"name": "en-US-AnaNeural", "gender": "Female", "description": "Ana (Female)", "locale": "en-US"}
+        ],
+        "ja-JP": [
+          {"name": "ja-JP-NanamiNeural", "gender": "Female", "description": "Nanami (Female)", "locale": "ja-JP"},
+          {"name": "ja-JP-KeitaNeural", "gender": "Male", "description": "Keita (Male)", "locale": "ja-JP"},
+          {"name": "ja-JP-AoiNeural", "gender": "Female", "description": "Aoi (Female)", "locale": "ja-JP"},
+          {"name": "ja-JP-DaichiNeural", "gender": "Male", "description": "Daichi (Male)", "locale": "ja-JP"}
+        ],
+        "ko-KR": [
+          {"name": "ko-KR-SunHiNeural", "gender": "Female", "description": "SunHi (Female)", "locale": "ko-KR"},
+          {"name": "ko-KR-InJoonNeural", "gender": "Male", "description": "InJoon (Male)", "locale": "ko-KR"},
+          {"name": "ko-KR-BongJinNeural", "gender": "Male", "description": "BongJin (Male)", "locale": "ko-KR"},
+          {"name": "ko-KR-GookMinNeural", "gender": "Male", "description": "GookMin (Male)", "locale": "ko-KR"}
+        ]
+      },
+      "validation": {
+        "text_min_length": 1,
+        "text_max_length": 2000,
+        "rate_range": ["-50%", "+200%"],
+        "pitch_range": ["-50Hz", "+50Hz"],
+        "volume_range": ["-50%", "+50%"]
+      },
+      "edge_tts_config": {
+        "mcp_command": "uvx",
+        "mcp_args": ["edge_tts_mcp_server"],
+        "api_version": "v1",
+        "service_type": "text_to_speech",
+        "supported_formats": ["mp3", "wav", "webm"],
+        "mcp_server_url": "uvx://edge_tts_mcp_server",
+        "capabilities": ["text_to_speech", "voice_list", "language_detection"]
+      }
+    }
+  },
+  "mota_mcp_ragdocs": {
+    "tool_name": "mota_mcp_ragdocs_tool",
+    "description": "基于魔塔 RagDocs MCP 的智能文档检索和问答服务，支持多种文档格式的 RAG 检索",
+    "trigger_keywords": ["MCP文档检索", "MCP智能问答", "RAG文档", "文档搜索", "知识问答", "智能检索"],
+    "mcp_config": {
+      "endpoint": "node://@mcpservers/ragdocs",
+      "method": "MCP",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "Local-AI-Assistant/1.0"
+      },
+      "token_env_key": "MOTARAGDOCS_TOKEN",
+      "request_params": ["query", "document_type", "max_results", "threshold"],
+      "default_values": {
+        "document_type": "auto",
+        "max_results": 10,
+        "threshold": 0.7,
+        "embedding_provider": "ollama"
+      },
+      "supported_document_types": [
+        "pdf", "txt", "md", "doc", "docx", "html", "json", "csv", "xml"
+      ],
+      "embedding_providers": [
+        "ollama", "openai", "huggingface", "local"
+      ],
+      "validation": {
+        "query_min_length": 3,
+        "query_max_length": 500,
+        "max_results_range": [1, 50],
+        "threshold_range": [0.1, 1.0]
+      },
+      "ragdocs_config": {
+        "mcp_command": "node",
+        "mcp_args": ["@mcpservers/ragdocs"],
+        "env": {
+          "EMBEDDING_PROVIDER": "ollama",
+          "MILVUS_URL": "http://127.0.0.1:19530"
+        },
+        "api_version": "v1",
+        "service_type": "document_retrieval",
+        "vector_database": "milvus",
+        "capabilities": ["document_search", "semantic_retrieval", "question_answering", "document_summarization"]
+      }
+    }
+  }
+}

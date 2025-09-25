@@ -1,0 +1,170 @@
+{
+  "model_routing": {
+    "enabled": true,
+    "default_model": "llama3:8b",
+    "fallback_model": "llama3:8b",
+    "routing_strategy": "smart",
+    "models": {
+      "llama3:8b": {
+        "name": "llama3:8b",
+        "description": "通用大语言模型，平衡性能优秀",
+        "strengths": [
+          "通用对话",
+          "知识问答", 
+          "文本分析",
+          "逻辑推理"
+        ],
+        "suitable_for": [
+          "日常对话",
+          "知识查询",
+          "文本理解",
+          "代码解释"
+        ],
+        "keywords": [
+          "什么是",
+          "如何",
+          "为什么", 
+          "解释",
+          "分析",
+          "对比",
+          "总结"
+        ],
+        "temperature": 0.3,
+        "max_context_length": 8192,
+        "performance_score": 85
+      },
+      "qwen3:8b": {
+        "name": "qwen3:8b", 
+        "description": "中文优化模型，数学和代码能力突出",
+        "strengths": [
+          "中文理解",
+          "数学计算",
+          "代码生成",
+          "逻辑推理",
+          "结构化输出"
+        ],
+        "suitable_for": [
+          "中文对话",
+          "数学问题",
+          "编程任务", 
+          "技术文档",
+          "数据分析"
+        ],
+        "keywords": [
+          "计算",
+          "数学",
+          "编程",
+          "代码",
+          "算法",
+          "函数",
+          "公式",
+          "统计",
+          "python",
+          "javascript"
+        ],
+        "temperature": 0.2,
+        "max_context_length": 8192,
+        "performance_score": 90
+      },
+      "deepseek-r1:8b": {
+        "name": "deepseek-r1:8b",
+        "description": "推理专用模型，复杂逻辑分析能力强",
+        "strengths": [
+          "复杂推理",
+          "逻辑分析", 
+          "问题解决",
+          "策略规划",
+          "批判性思维"
+        ],
+        "suitable_for": [
+          "复杂问题",
+          "逻辑推理",
+          "决策分析",
+          "方案设计",
+          "思维链推理"
+        ],
+        "keywords": [
+          "推理",
+          "分析",
+          "解决",
+          "策略",
+          "规划",
+          "思考",
+          "判断",
+          "评估",
+          "比较",
+          "选择"
+        ],
+        "temperature": 0.1,
+        "max_context_length": 8192,
+        "performance_score": 88
+      }
+    },
+    "routing_rules": [
+      {
+        "priority": 1,
+        "name": "数学计算路由",
+        "description": "数学、计算、编程相关查询使用qwen3",
+        "conditions": {
+          "keywords": ["计算", "数学", "编程", "代码", "算法", "函数", "公式", "python", "javascript", "sql", "水仙花数", "写代码", "程序"],
+          "patterns": ["\\d+[+\\-*/]\\d+", "def\\s+\\w+", "function\\s+\\w+", "import\\s+\\w+", "水仙花数.*代码", "写.*代码"],
+          "query_type": ["math", "code", "calculation"]
+        },
+        "target_model": "qwen3:8b",
+        "confidence_threshold": 0.2
+      },
+      {
+        "priority": 2,
+        "name": "复杂推理路由", 
+        "description": "复杂逻辑推理、问题解决使用deepseek-r1",
+        "conditions": {
+          "keywords": ["推理", "分析", "解决", "策略", "规划", "思考", "判断", "评估", "比较", "选择"],
+          "patterns": ["如何解决", "分析.*问题", "制定.*策略", "比较.*方案"],
+          "query_type": ["reasoning", "analysis", "problem_solving"],
+          "complexity_indicators": ["多步骤", "复杂", "综合考虑", "权衡"]
+        },
+        "target_model": "deepseek-r1:8b", 
+        "confidence_threshold": 0.3
+      },
+      {
+        "priority": 3,
+        "name": "通用对话路由",
+        "description": "通用对话、知识问答使用llama3",
+        "conditions": {
+          "keywords": ["什么是", "如何", "为什么", "解释", "介绍"],
+          "query_type": ["general", "knowledge", "conversation"],
+          "default": true
+        },
+        "target_model": "llama3:8b",
+        "confidence_threshold": 0.5
+      }
+    ],
+    "performance_monitoring": {
+      "enabled": true,
+      "track_response_time": true,
+      "track_accuracy": true,
+      "auto_adjust_routing": false
+    }
+  },
+  "query_classification": {
+    "enabled": true,
+    "types": {
+      "math": {
+        "keywords": ["计算", "数学", "求解", "公式", "方程"],
+        "patterns": ["\\d+", "[+\\-*/=]", "x\\s*[+\\-*/]"]
+      },
+      "code": {
+        "keywords": ["编程", "代码", "函数", "算法", "python", "javascript"],
+        "patterns": ["def\\s+", "function\\s+", "import\\s+", "class\\s+"]
+      },
+      "reasoning": {
+        "keywords": ["推理", "分析", "解决", "策略", "判断"],
+        "patterns": ["如何.*解决", "分析.*原因", "比较.*优缺点"]
+      },
+      "general": {
+        "keywords": ["什么", "如何", "为什么", "介绍", "解释"],
+        "patterns": ["什么是", "如何.*", "为什么.*"]
+      }
+    }
+  }
+}

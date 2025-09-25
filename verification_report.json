@@ -1,0 +1,21 @@
+{
+  "verification_time": "2025-09-25T16:06:02.466074",
+  "overall_status": "MOSTLY_SUCCESS",
+  "statistics": {
+    "total_tests": 6,
+    "passed_tests": 5,
+    "failed_tests": 1,
+    "pass_rate": 83.33333333333334
+  },
+  "test_results": {
+    "工作流路由逻辑修复": true,
+    "多任务检测算法优化": false,
+    "MCP服务管理器": true,
+    "错误处理机制": true,
+    "配置管理": true,
+    "文档结构": true
+  },
+  "recommendations": [
+    "需要调整多任务检测算法的准确性"
+  ]
+}
